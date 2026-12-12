@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesanan | D' Fried Chicken</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cart">
+  <header class="site-header">
+    <a href="index.html" class="logo"><img src="images/logo.svg" alt="" class="logo-img"> D' Fried Chicken</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="index.html" >Beranda</a></li>
+        <li><a href="menu.html" >Menu</a></li>
+        <li><a href="keranjang.html" class="active">Pesanan <span class="badge" id="cartBadge">0</span></a></li>
+        <li><a href="riwayat.html" >Riwayat</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="section">
+    <h1>Pesanan Anda</h1>
+    <div class="cart-layout">
+      <section>
+        <div class="table-wrap">
+          <table class="cart-table">
+            <thead><tr><th>Menu</th><th>Harga</th><th>Jumlah</th><th>Subtotal</th><th></th></tr></thead>
+            <tbody id="cartBody"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="cartEmpty" hidden>Pesanan masih kosong. <a href="menu.html">Pilih menu</a> dulu.</p>
+
+        <aside class="summary" id="summary">
+          <div><span>Subtotal</span><span id="sumSubtotal">Rp 0</span></div>
+          <div><span>Diskon (10% min. Rp100.000)</span><span id="sumDiskon">- Rp 0</span></div>
+          <div><span>Ongkos kirim</span><span id="sumOngkir">Rp 0</span></div>
+          <div><span>Pajak 10%</span><span id="sumPajak">Rp 0</span></div>
+          <div class="total"><span>Total bayar</span><span id="sumTotal">Rp 0</span></div>
+        </aside>
+      </section>
+
+      <section class="card">
+        <h2>Data pemesan</h2>
+        <form id="checkoutForm" novalidate>
+          <label for="nama">Nama</label>
+          <input id="nama" name="nama" type="text">
+          <small class="error" data-for="nama"></small>
+
+          <label for="hp">Nomor HP</label>
+          <input id="hp" name="hp" type="tel" placeholder="08xxxxxxxxxx">
+          <small class="error" data-for="hp"></small>
+
+          <label for="tipe">Tipe pesanan</label>
+          <select id="tipe" name="tipe">
+            <option value="">Pilih tipe</option>
+            <option value="dinein">Makan di tempat</option>
+            <option value="takeaway">Bawa pulang</option>
+            <option value="delivery">Diantar (+Rp10.000)</option>
+          </select>
+          <small class="error" data-for="tipe"></small>
+
+          <div id="alamatGroup" hidden>
+            <label for="alamat">Alamat pengantaran</label>
+            <textarea id="alamat" name="alamat" rows="2"></textarea>
+            <small class="error" data-for="alamat"></small>
+          </div>
+
+          <fieldset>
+            <legend>Metode bayar</legend>
+            <label class="inline"><input type="radio" name="bayar" value="Tunai"> Tunai</label>
+            <label class="inline"><input type="radio" name="bayar" value="QRIS"> QRIS</label>
+            <label class="inline"><input type="radio" name="bayar" value="Transfer"> Transfer</label>
+          </fieldset>
+          <small class="error" data-for="bayar"></small>
+
+          <button type="submit" class="btn btn-primary btn-block">Bayar sekarang</button>
+        </form>
+      </section>
+    </div>
+
+    <dialog id="struk">
+      <div id="strukIsi"></div>
+      <button class="btn btn-primary" id="tutupStruk">Selesai</button>
+    </dialog>
+  </main>
+  <footer class="site-footer"><p>&copy; 2026 D' Fried Chicken — Digital Food Ordering. Dibuat oleh Dery Nur Syawal.</p></footer>
+  <div class="toast" id="toast"></div>
+  <script src="js/jquery.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
